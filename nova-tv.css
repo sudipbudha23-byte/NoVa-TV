@@ -18,3 +18,54 @@
 @media(max-width:1120px){.dashboard-shell{grid-template-columns:175px minmax(0,1fr);}.right-column{grid-column:2;display:grid;grid-template-columns:1fr 1fr}.full-width-scorer{grid-column:2}}
 @media(max-width:760px){.dashboard-shell{display:flex;flex-direction:column;padding:12px;width:100%;}.left-sidebar{position:static;min-height:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:12px}.side-brand,.side-label,.sidebar-foot{grid-column:1/-1}.side-link{font-size:10px;padding:8px}.center-column,.right-column,.full-width-scorer{width:100%}.right-column{display:flex}.center-column .hero{grid-template-columns:1fr;}.center-column .hero-art{height:145px}.center-column .hero-copy>p{max-width:none}.center-column .stats-grid{grid-template-columns:1fr}.center-column .team-block{gap:7px}.center-column .team-badge{width:40px;height:40px;border-radius:12px}.center-column .team-block strong{font-size:21px}.center-column .run-rate-row{grid-template-columns:repeat(2,1fr);row-gap:12px}.topbar{padding:0 12px}.topbar nav{display:none}.page{padding:12px}.hero{grid-template-columns:1fr}.}
 \n.auto-live-card{padding:12px 0;border-bottom:1px solid var(--line)}.auto-live-card:last-child{border:0}.auto-live-top{display:flex;align-items:center;gap:5px;color:var(--red);font-size:9px;text-transform:uppercase;letter-spacing:.7px}.auto-live-top .live-dot{margin:0}.auto-live-card>strong{display:block;font:700 12px "Space Grotesk";margin-top:8px}.auto-live-card>strong small{color:var(--muted);font-size:9px}.auto-live-card p{font-size:11px;font-weight:700;margin:5px 0;color:var(--accent)}.auto-live-card>small{font-size:9px;color:var(--muted)}
+/* NoVa TV visual refresh: bright broadcast-style cricket hub */
+:root{--accent:#12a66a;--accent2:#7be0ad;--accent-soft:#e6f8ef;--bg:#f5f8fc;--surface:#fff;--surface2:#f0f5fb;--text:#172438;--muted:#718096;--line:#e3eaf2;--shadow:0 14px 38px #1c35500d}
+body{background:radial-gradient(ellipse at 85% 0%,#e6f7ee 0,transparent 34%),#f5f8fc}
+.topbar{box-shadow:0 5px 24px #23354a0a}
+.brand-mark{background:linear-gradient(145deg,#31d58b,#07834f);box-shadow:0 8px 18px #0c9b5c35}
+.dashboard-shell{max-width:1600px;grid-template-columns:220px minmax(470px,1fr) 305px;gap:19px;padding-top:26px}
+.left-sidebar,.panel{border-radius:20px}
+.left-sidebar{box-shadow:0 14px 34px #1d344a0b}
+.side-brand{font:800 16px 'Space Grotesk';letter-spacing:1.8px;color:#172438;padding:7px 9px 15px}.side-brand span{color:#0ba765}
+.side-link{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;color:var(--muted);font-size:11px;font-weight:700;transition:.2s}
+.side-link:hover,.side-link.active{background:#e7f8ef;color:#078c53;transform:translateX(2px)}
+.hero{background:linear-gradient(120deg,#fff 20%,#eaf8f1);border-color:#dcefe4;box-shadow:0 16px 36px #1a664015}
+.center-column .hero{min-height:220px;padding:22px;grid-template-columns:.9fr 1fr}
+.center-column .hero h1{font-size:clamp(26px,2.8vw,39px)}
+.center-column .hero-art{height:175px;transform:perspective(900px) rotateY(-5deg) rotateX(2deg);box-shadow:0 20px 34px #102b2440;transition:transform .45s}
+.center-column .hero-art:hover{transform:perspective(900px) rotateY(0) rotateX(0) translateY(-4px)}
+.hero-art img{transition:transform 1s}.hero-art:hover img{transform:scale(1.07)}
+.score-hero{background:linear-gradient(135deg,#fff 15%,#effaf4 100%);border-color:#d8efe2;position:relative;overflow:hidden}
+.score-hero:after{content:"";position:absolute;width:150px;height:150px;border:20px solid #16a36c0a;border-radius:50%;right:-65px;bottom:-80px;pointer-events:none}
+.live-clock{background:#e4f8ed;color:#078b51}
+.live-tag{color:#e34b54}
+.team-badge{background:linear-gradient(145deg,#f2fbf6,#dff5e9);border-color:#d7eee1;box-shadow:inset 0 2px 7px #fff}
+.run-rate-row b{color:#078b51}
+.section-chip{background:#e8f7ef;color:#078c53}
+.stat-card{transition:transform .25s,box-shadow .25s}.stat-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #1b5a3c12}
+.player-avatar{background:linear-gradient(145deg,#dff8eb,#b9ebd0);box-shadow:0 6px 14px #13985a1b}
+.right-column .panel{box-shadow:0 12px 28px #1d344a0b}
+.live-feed-panel,.ranking-panel{padding:17px}
+.cricket-explore{margin:5px 0 17px;padding:23px;border:1px solid #e1eaf2;border-radius:21px;background:linear-gradient(135deg,#fff,#f4f9ff);box-shadow:0 14px 34px #23354a0a}
+.explore-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.explore-heading h2{font:700 23px 'Space Grotesk';margin:4px 0;color:#172438}
+.explore-heading p{margin:0;color:#718096;font-size:11px}
+.explore-ball{width:62px;height:62px;display:grid;place-items:center;border-radius:19px;background:linear-gradient(145deg,#dcf8e9,#c5e8ff);font-size:29px;box-shadow:0 10px 20px #238c5b1b;animation:floatCricket 4s ease-in-out infinite}
+.explore-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.explore-card{position:relative;display:flex;flex-direction:column;gap:6px;min-height:150px;padding:15px;border-radius:16px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.explore-card:hover{transform:translateY(-6px);box-shadow:0 15px 25px #1d344a1a}
+.explore-card:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-34px;top:-35px;background:#ffffff42}
+.explore-card small{font-size:8px;font-weight:800;letter-spacing:1.2px;opacity:.72}
+.explore-card b{font:700 15px 'Space Grotesk';line-height:1.2}
+.explore-card>span:not(.explore-icon){font-size:9px;opacity:.78;max-width:170px}
+.explore-card i{font-style:normal;font-size:9px;font-weight:800;margin-top:auto}
+.explore-icon{font-size:24px;margin-bottom:3px;filter:drop-shadow(0 5px 5px #0002)}
+.fixtures-card{background:linear-gradient(135deg,#dff8eb,#b9edcf);color:#075c3b}
+.teams-card{background:linear-gradient(135deg,#e1efff,#c6ddff);color:#174b86}
+.stats-card{background:linear-gradient(135deg,#fff0d8,#ffdaa5);color:#87500a}
+.scorer-card{background:linear-gradient(135deg,#f1e8ff,#dac8ff);color:#57349a}
+@keyframes floatCricket{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+.hero-art,.score-hero,.explore-card{will-change:transform}
+@media(max-width:1120px){.dashboard-shell{grid-template-columns:180px minmax(0,1fr)}.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.dashboard-shell{padding:12px}.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cricket-explore{padding:16px}.explore-heading h2{font-size:19px}.explore-card{min-height:138px}.center-column .hero{grid-template-columns:1fr}.center-column .hero-art{transform:none}.explore-ball{width:48px;height:48px;font-size:23px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
