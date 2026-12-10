@@ -1,0 +1,1 @@
+// Set this to your deployed Worker endpoint after deployment.\nwindow.NOVA_TV_API_URL = "";\n
