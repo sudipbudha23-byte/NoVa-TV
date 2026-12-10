@@ -11,4 +11,31 @@ $("closeAdminModal").addEventListener("click",adminClose);
 adminModal.addEventListener("click",e=>{if(e.target===adminModal)adminClose();});
 $("adminForm").addEventListener("submit",async e=>{e.preventDefault();const username=$("adminUsername").value.trim(),password=$("adminPassword").value;if(username.length<3||password.length<8){$("adminError").textContent=t("Use a username of 3+ characters and a password of at least 8 characters.","कम्तीमा ३ अक्षरको युजरनेम र ८ अक्षरको पासवर्ड राख्नुहोस्।");return;}const stored=localStorage.getItem(ADMIN_KEY);if(!stored){if(password!==$("adminConfirm").value){$("adminError").textContent=t("Passwords do not match.","पासवर्ड मिलेन।");return;}localStorage.setItem(ADMIN_KEY,JSON.stringify({username,hash:await digest(username+"|"+password)}));}else{let account;try{account=JSON.parse(stored);}catch{}if(!account||account.username!==username||account.hash!==await digest(username+"|"+password)){$("adminError").textContent=t("Incorrect username or password.","युजरनेम वा पासवर्ड गलत छ।");return;}}sessionStorage.setItem(SESSION_KEY,"yes");setAdmin(true);adminClose();});
 if(sessionStorage.getItem(SESSION_KEY)==="yes")setAdmin(true);else setAdmin(false);
+
+/* Automatic Nepal cricket feed. Set window.NOVA_TV_API_URL to the deployed Worker URL. */
+const LIVE_API_URL=window.NOVA_TV_API_URL||"";
+function liveText(v){return String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function paintLiveFixtures(payload){
+ const host=$("rightLiveFeed"); if(!host)return;
+ const rows=Array.isArray(payload?.data)?payload.data:[];
+ const nepal=rows.filter(f=>{
+  const a=f.localteam?.name||f.localteam?.data?.name||"";
+  const b=f.visitorteam?.name||f.visitorteam?.data?.name||"";
+  return /\bnepal\b/i.test(a+" "+b);
+ });
+ if(!nepal.length){host.innerHTML='<div class="feed-empty">अहिले नेपालसँग सम्बन्धित लाइभ खेल भेटिएन। अर्को अपडेटमा फेरि जाँच हुनेछ।</div>';return;}
+ host.innerHTML=nepal.map(f=>{
+  const a=f.localteam?.name||f.localteam?.data?.name||"Nepal";
+  const b=f.visitorteam?.name||f.visitorteam?.data?.name||"Opponent";
+  const runs=Array.isArray(f.runs?.data)?f.runs.data:(Array.isArray(f.runs)?f.runs:[]);
+  const score=runs.map(r=>(r.score??r.total??"0")+"/"+(r.wickets??0)+" ("+(r.overs??"0")+" ov)").join(" · ");
+  return '<article class="auto-live-card"><div class="auto-live-top"><span class="live-dot"></span><b>'+liveText(f.status||"LIVE")+'</b></div><strong>'+liveText(a)+' <small>vs</small> '+liveText(b)+'</strong><p>'+liveText(score||"स्कोर विवरण उपलब्ध छैन")+'</p><small>Sportmonks data</small></article>';
+ }).join("");
+}
+async function refreshNepalLive(){
+ if(!LIVE_API_URL){const h=$("rightLiveFeed");if(h)h.innerHTML='<div class="feed-empty">Automatic API जोड्न Cloudflare Worker URL सेट गर्न बाँकी छ।</div>';return;}
+ try{const r=await fetch(LIVE_API_URL,{headers:{Accept:"application/json"},cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);paintLiveFixtures(await r.json());}
+ catch(e){const h=$("rightLiveFeed");if(h)h.innerHTML='<div class="feed-empty">Live data अहिले लोड भएन। अर्को प्रयास ६० सेकेन्डमा हुनेछ।</div>';console.warn("NoVa TV live feed:",e);}
+}
+refreshNepalLive();setInterval(refreshNepalLive,60000);
 })();
